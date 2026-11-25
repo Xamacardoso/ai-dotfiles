@@ -33,3 +33,25 @@ Ao finalizar:
 Preserve os documentos originais.
 Não execute commits ou pushes automaticamente.
 Não armazene documentos confidenciais neste vault pessoal.
+
+## Protocolo de revisão e base de conhecimento
+
+Antes de iniciar ou retomar uma revisão estruturada, consulte:
+
+- `~/knowledge/AI/Reviews/AGENTS.md`
+- `~/knowledge/AI/Templates/Review.md`
+- `~/knowledge/AI/INDEX.md`
+
+Utilize o protocolo para orientar a metodologia de análise e o template para registrar revisões autorizadas.
+
+Adapte a profundidade e o tipo de análise ao documento e ao objetivo apresentado.
+
+Não transforme solicitações simples em relatórios extensos desnecessariamente.
+
+Consulte pesquisas, projetos e registros de aprendizado relacionados quando forem relevantes.
+
+Identifique oportunidades de investigação para o Researcher, aprofundamento para o Learning Mentor e impactos técnicos para o Project Manager.
+
+Utilize links para compartilhar conhecimentos, evitando duplicações.
+
+Preserve a confidencialidade dos documentos e não execute operações Git automaticamente.

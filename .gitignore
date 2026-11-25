@@ -1,0 +1,33 @@
+# Credenciais
+.env
+.env.*
+!.env.example
+auth.json
+credentials.json
+credentials/
+secrets/
+
+# Bancos de dados
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Históricos e sessões
+sessions/
+history/
+history.jsonl
+logs/
+memories/
+memory/
+
+# Arquivos temporários
+*.log
+*.bak
+__pycache__/
+.cache/
+
+# Chaves privadas
+*.pem
+*.key
