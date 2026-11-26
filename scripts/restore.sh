@@ -24,5 +24,5 @@ for p in researcher reviewer assistant learning-mentor project-manager; do resto
 restore_file "$REPO/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
 shopt -s nullglob
 for f in "$REPO"/codex/agents/*.toml; do restore_file "$f" "$HOME/.codex/agents/$(basename "$f")"; done
-for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff; do restore_tree "$REPO/skills/$s" "$HOME/.agents/skills/$s"; done
+for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit; do restore_tree "$REPO/skills/$s" "$HOME/.agents/skills/$s"; done
 echo "Restauração concluída; config.toml, credenciais e históricos não são aplicados."

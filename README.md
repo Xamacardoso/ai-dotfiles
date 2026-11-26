@@ -43,7 +43,7 @@ Por padrão, o clone fica em `~/ai-dotfiles` e o vault Obsidian em `~/knowledge`
    ~/ai-dotfiles/scripts/export.sh
    ```
 
-3. O script copia apenas os cinco arquivos `SOUL.md` listados abaixo, `~/.codex/AGENTS.md`, os arquivos `~/.codex/agents/*.toml` e as seis skills personalizadas. Itens ausentes são ignorados com aviso. Arquivos idênticos não são recopiados. Antes de sobrescrever um arquivo diferente, pede confirmação e faz backup com data e hora.
+3. O script copia apenas os cinco arquivos `SOUL.md` listados abaixo, `~/.codex/AGENTS.md`, os arquivos `~/.codex/agents/*.toml` e as skills personalizadas listadas em `export.sh`. Itens ausentes são ignorados com aviso. Arquivos idênticos não são recopiados. Antes de sobrescrever um arquivo diferente, pede confirmação e faz backup com data e hora.
 
 4. Revise as diferenças:
 
@@ -140,8 +140,13 @@ Os diretórios incluem `SKILL.md` e podem conter auxiliares. São instalados em 
 - `feature-development`: planejar, implementar e validar funcionalidades.
 - `full-review`: revisão de qualidade, segurança, negócio e testes.
 - `multi-agent-team`: coordenar agentes independentes no Herdr.
+- `personal-commit`: preparar mensagens e criar commits no padrão pessoal de Xamã.
 - `project-handoff`: registrar contexto, decisões e próximos passos.
 - `project-onboarding`: preparar o contexto de um projeto para agentes.
+
+Para usar a mesma cópia no Hermes, inclua `~/.agents/skills` em
+`skills.external_dirs` no `config.yaml` do perfil que deve carregar as skills
+compartilhadas. Preserve outros diretórios já configurados.
 
 A exportação usa `rsync` e exclui padrões comuns de dados locais, como `.env`, `credentials/`, `secrets/`, sessões, históricos, bancos, chaves e caches. Filtros por nome não substituem a revisão do conteúdo.
 
