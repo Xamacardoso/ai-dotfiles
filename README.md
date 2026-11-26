@@ -144,9 +144,12 @@ Os diretórios incluem `SKILL.md` e podem conter auxiliares. São instalados em 
 - `project-handoff`: registrar contexto, decisões e próximos passos.
 - `project-onboarding`: preparar o contexto de um projeto para agentes.
 
-Para usar a mesma cópia no Hermes, inclua `~/.agents/skills` em
-`skills.external_dirs` no `config.yaml` do perfil que deve carregar as skills
-compartilhadas. Preserve outros diretórios já configurados.
+A `personal-commit` também é instalada pelo `restore.sh` no diretório de
+skills do Hermes padrão e no dos cinco perfis abaixo de `hermes/`. Cada
+`SOUL.md` versionado orienta o agente a carregar a skill em tarefas de commit
+e a passar a instrução em delegações. Depois da restauração, abra uma nova
+sessão da ferramenta. A fonte para os dois ambientes é
+`skills/personal-commit/` neste repositório.
 
 A exportação usa `rsync` e exclui padrões comuns de dados locais, como `.env`, `credentials/`, `secrets/`, sessões, históricos, bancos, chaves e caches. Filtros por nome não substituem a revisão do conteúdo.
 

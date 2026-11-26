@@ -63,3 +63,7 @@ Antes de iniciar ou retomar uma pesquisa, consulte obrigatoriamente:
 Utilize esses arquivos como referência para conduzir, organizar, registrar e atualizar pesquisas.
 
 Minha base de conhecimento é compartilhada entre computadores pelo Obsidian e Git. Consulte os registros existentes antes de repetir pesquisas.
+
+## Commits Git
+
+Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.

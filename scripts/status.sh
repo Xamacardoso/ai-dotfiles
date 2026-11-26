@@ -11,7 +11,13 @@ show_repo() {
 }
 show_repo ai-dotfiles "$REPO"; show_repo knowledge "$KNOWLEDGE"
 compare() { local a="$1" b="$2"; if [[ -f "$a" && -f "$b" ]]; then cmp -s "$a" "$b" && echo "IGUAL $a" || echo "DIFERENTE $a <-> $b"; elif [[ -e "$a" || -e "$b" ]]; then echo "AUSENTE em um lado: $a <-> $b"; fi; }
-for p in researcher reviewer assistant learning-mentor project-manager; do compare "$HOME/.hermes/profiles/$p/SOUL.md" "$REPO/hermes/$p/SOUL.md"; done
+hermes_commit_skill="$REPO/skills/personal-commit/SKILL.md"
+compare "$HOME/.hermes/skills/personal-commit/SKILL.md" "$hermes_commit_skill"
+for p in researcher reviewer assistant learning-mentor project-manager; do
+  profile_dir="$HOME/.hermes/profiles/$p"
+  compare "$profile_dir/SOUL.md" "$REPO/hermes/$p/SOUL.md"
+  compare "$profile_dir/skills/personal-commit/SKILL.md" "$hermes_commit_skill"
+done
 compare "$HOME/.codex/AGENTS.md" "$REPO/codex/AGENTS.md"
 shopt -s nullglob
 for f in "$HOME"/.codex/agents/*.toml; do compare "$f" "$REPO/codex/agents/$(basename "$f")"; done

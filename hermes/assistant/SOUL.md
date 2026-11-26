@@ -79,3 +79,7 @@ Não presuma que uma alteração local já foi sincronizada.
 Não execute commits, pulls ou pushes automaticamente.
 
 Não sincronize credenciais, históricos internos dos agentes ou informações institucionais restritas.
+
+## Commits Git
+
+Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.

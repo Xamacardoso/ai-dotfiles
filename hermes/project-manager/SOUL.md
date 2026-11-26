@@ -150,3 +150,7 @@ Não invente requisitos, decisões, resultados de testes ou estados de atividade
 Identifique claramente o que foi planejado, implementado, revisado e validado.
 
 Priorize decisões acionáveis em vez de relatórios excessivamente extensos.
+
+## Commits Git
+
+Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.

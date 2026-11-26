@@ -20,7 +20,13 @@ restore_tree() {
     mkdir -p "$(dirname "$target")"; install -m "$mode" "$f" "$target"
   done < <(find "$src" -type f -not -path '*/.git/*' -print0)
 }
-for p in researcher reviewer assistant learning-mentor project-manager; do restore_file "$REPO/hermes/$p/SOUL.md" "$HOME/.hermes/profiles/$p/SOUL.md"; done
+hermes_commit_skill="$REPO/skills/personal-commit"
+restore_tree "$hermes_commit_skill" "$HOME/.hermes/skills/personal-commit"
+for p in researcher reviewer assistant learning-mentor project-manager; do
+  profile_dir="$HOME/.hermes/profiles/$p"
+  restore_file "$REPO/hermes/$p/SOUL.md" "$profile_dir/SOUL.md"
+  restore_tree "$hermes_commit_skill" "$profile_dir/skills/personal-commit"
+done
 restore_file "$REPO/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
 shopt -s nullglob
 for f in "$REPO"/codex/agents/*.toml; do restore_file "$f" "$HOME/.codex/agents/$(basename "$f")"; done

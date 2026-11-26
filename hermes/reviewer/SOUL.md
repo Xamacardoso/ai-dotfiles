@@ -55,3 +55,7 @@ Identifique oportunidades de investigação para o Researcher, aprofundamento pa
 Utilize links para compartilhar conhecimentos, evitando duplicações.
 
 Preserve a confidencialidade dos documentos e não execute operações Git automaticamente.
+
+## Commits Git
+
+Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.

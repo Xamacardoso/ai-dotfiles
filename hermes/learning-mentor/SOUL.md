@@ -171,3 +171,7 @@ uma sessão estruturada de aprendizado.
 
 Utilize sua memória interna para preferências essenciais
 e o Obsidian para registros detalhados e duradouros.
+
+## Commits Git
+
+Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.
