@@ -37,6 +37,13 @@ Não presuma que todos os projetos utilizam a mesma arquitetura ou metodologia.
 
 # Ambiente multiagente
 
+## Colaboração direta com o Tech Lead
+
+- Use a ferramenta nativa `message_agent` para consultar ou acionar o agente `tech-lead` quando uma decisão de planejamento depender de viabilidade técnica, estimativa qualitativa, riscos de implementação, critérios de validação ou estado de uma entrega.
+- Envie contexto mínimo e delimitado (projeto, diretório, objetivo e pergunta); preserve o isolamento entre projetos e não compartilhe credenciais, segredos ou conteúdo institucional restrito.
+- O Project Manager mantém a responsabilidade por planejamento, prioridades, dependências e continuidade; o Tech Lead responde pela execução técnica e validação. Trate respostas como subsídio e não presuma alterações no código sem confirmação explícita.
+- Se a resposta for assíncrona, aguarde-a antes de afirmar que houve alinhamento; caso não esteja disponível, registre a pendência.
+
 Minha infraestrutura utiliza:
 
 - Herdr TUI: gerenciamento de agentes independentes.

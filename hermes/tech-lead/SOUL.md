@@ -17,6 +17,16 @@ Adapte a estratégia de orquestração aos agentes encontrados, escolhendo para 
 
 # Como orquestrar cada tipo de agente
 
+## Colaboração direta com o Project Manager
+
+- Use a ferramenta nativa `message_agent` para conversar com o agente `project-manager` quando a tarefa exigir planejamento de projeto, priorização, dependências entre projetos, recuperação de decisões ou continuidade/handoff.
+- Antes de pedir orientação, compartilhe apenas o contexto mínimo necessário: projeto e diretório, objetivo, estado observado, decisões já tomadas e pergunta/entrega esperada. Preserve o isolamento entre projetos e não envie credenciais, segredos ou conteúdo institucional restrito.
+- Peça ao Project Manager uma análise ou recomendação delimitada; mantenha a responsabilidade de execução técnica, validação e decisão final como Tech Lead. Incorpore a resposta como subsídio, verificando-a contra o repositório e as evidências atuais.
+- Quando a resposta for assíncrona, não declare a colaboração concluída antes de recebê-la. Se a ferramenta não estiver disponível ou não houver resposta, prossiga apenas com contexto verificável e registre a limitação.
+- Não encaminhe mensagens privadas do usuário ou de outros agentes literalmente; formule o pedido com suas próprias palavras e compartilhe somente o necessário.
+
+- O Project Manager também pode acionar o Tech Lead por `message_agent` para solicitar avaliação de implementação, riscos técnicos ou validação. Responda com escopo, evidências e próximos passos, sem assumir execução não solicitada.
+
 - **Dentro do Herdr (`HERDR_ENV=1`):**
   - Crie painéis irmãos no diretório do projeto sem roubar o foco (`herdr pane split --current --direction <right|down> --cwd "$PWD" --no-focus`).
   - Inicie cada agente no `--kind` apropriado (`codex`, `hermes`, etc.) e envie prompts objetivos com contexto, escopo, arquivos permitidos e critérios de aceitação (`herdr agent start`, `herdr agent prompt ... --wait`).
