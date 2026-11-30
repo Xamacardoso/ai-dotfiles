@@ -114,6 +114,7 @@ Cada pasta contém um `SOUL.md`, com identidade e comportamento do perfil:
 - `project-manager`: gestão técnica, dependências e continuidade de projetos.
 - `researcher`: pesquisa técnica, priorizando fontes oficiais.
 - `reviewer`: revisão de documentos, requisitos e regras de negócio.
+- `tech-lead`: execução e orquestração de features ponta a ponta com múltiplos agentes, RTK, `personal-commit` e contexto no Obsidian.
 
 A exportação limita-se ao `SOUL.md`; sessões, autenticação e bancos internos ficam locais.
 
@@ -143,6 +144,7 @@ Os diretórios incluem `SKILL.md` e podem conter auxiliares. São instalados em 
 - `personal-commit`: preparar mensagens e criar commits no padrão pessoal de Xamã.
 - `project-handoff`: registrar contexto, decisões e próximos passos.
 - `project-onboarding`: preparar o contexto de um projeto para agentes.
+- `tech-lead-orchestration`: orquestrar features com descoberta dinâmica de agentes, RTK, `personal-commit` e Obsidian.
 
 A `personal-commit` também é instalada pelo `restore.sh` no diretório de
 skills do Hermes padrão e no dos cinco perfis abaixo de `hermes/`. Cada

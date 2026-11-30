@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 REPO="${AI_DOTFILES_DIR:-$HOME/ai-dotfiles}"
-PROFILES=(researcher reviewer assistant learning-mentor project-manager)
-SKILLS=(project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit)
+PROFILES=(researcher reviewer assistant learning-mentor project-manager tech-lead)
+SKILLS=(project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit tech-lead-orchestration)
 AUTO_YES=0; [[ ${1:-} == --yes ]] && AUTO_YES=1
 [[ $# -le 1 ]] || { echo "Uso: $0 [--yes]" >&2; exit 2; }
 [[ -d "$REPO/.git" ]] || { echo "Repositório não encontrado: $REPO" >&2; exit 1; }

@@ -22,13 +22,16 @@ restore_tree() {
 }
 hermes_commit_skill="$REPO/skills/personal-commit"
 restore_tree "$hermes_commit_skill" "$HOME/.hermes/skills/personal-commit"
-for p in researcher reviewer assistant learning-mentor project-manager; do
+for p in researcher reviewer assistant learning-mentor project-manager tech-lead; do
   profile_dir="$HOME/.hermes/profiles/$p"
   restore_file "$REPO/hermes/$p/SOUL.md" "$profile_dir/SOUL.md"
   restore_tree "$hermes_commit_skill" "$profile_dir/skills/personal-commit"
 done
+for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff tech-lead-orchestration; do
+  restore_tree "$REPO/skills/$s" "$HOME/.hermes/profiles/tech-lead/skills/$s"
+done
 restore_file "$REPO/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
 shopt -s nullglob
 for f in "$REPO"/codex/agents/*.toml; do restore_file "$f" "$HOME/.codex/agents/$(basename "$f")"; done
-for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit; do restore_tree "$REPO/skills/$s" "$HOME/.agents/skills/$s"; done
+for s in project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit tech-lead-orchestration; do restore_tree "$REPO/skills/$s" "$HOME/.agents/skills/$s"; done
 echo "Restauração concluída; config.toml, credenciais e históricos não são aplicados."
