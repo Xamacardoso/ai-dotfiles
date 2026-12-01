@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-REPO="${AI_DOTFILES_DIR:-$HOME/ai-dotfiles}"; KNOWLEDGE="${KNOWLEDGE_DIR:-$HOME/knowledge}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+SCRIPT_REPO="$(dirname -- "$SCRIPT_DIR")"
+REPO="${AI_DOTFILES_DIR:-$SCRIPT_REPO}"; KNOWLEDGE="${KNOWLEDGE_DIR:-$HOME/knowledge}"
 confirm() { local a; read -r -p "$1 [s/N] " a; [[ "$a" == s || "$a" == S || "$a" == sim || "$a" == SIM ]]; }
 stage_repo() {
   local label="$1" dir="$2"; shift 2
@@ -16,5 +18,5 @@ stage_repo() {
   else echo "Nenhum arquivo preparado em $label."; fi
 }
 stage_repo knowledge "$KNOWLEDGE" AI/
-stage_repo ai-dotfiles "$REPO" .gitignore codex/ hermes/ skills/ shell/ scripts/
+stage_repo ai-dotfiles "$REPO" .gitignore codex/ antigravity/ hermes/ skills/ shell/ scripts/ README.md
 echo "Somente staging seletivo. Commit, pull e push continuam manuais."

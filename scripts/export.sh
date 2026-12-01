@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-REPO="${AI_DOTFILES_DIR:-$HOME/ai-dotfiles}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+SCRIPT_REPO="$(dirname -- "$SCRIPT_DIR")"
+REPO="${AI_DOTFILES_DIR:-$SCRIPT_REPO}"
 PROFILES=(researcher reviewer assistant learning-mentor project-manager tech-lead)
 SKILLS=(project-onboarding feature-development full-review bug-investigation multi-agent-team project-handoff personal-commit tech-lead-orchestration)
 AUTO_YES=0; [[ ${1:-} == --yes ]] && AUTO_YES=1
@@ -25,5 +27,6 @@ for p in "${PROFILES[@]}"; do copy_file "$HOME/.hermes/profiles/$p/SOUL.md" "$RE
 copy_file "$HOME/.codex/AGENTS.md" "$REPO/codex/AGENTS.md"
 shopt -s nullglob
 for f in "$HOME"/.codex/agents/*.toml; do copy_file "$f" "$REPO/codex/agents/$(basename "$f")"; done
+for f in "$HOME"/.gemini/config/agents/*.md; do copy_file "$f" "$REPO/antigravity/agents/$(basename "$f")"; done
 for s in "${SKILLS[@]}"; do copy_skill "$HOME/.agents/skills/$s" "$REPO/skills/$s"; done
 echo "Exportação concluída. Revise: git -C '$REPO' status --short"

@@ -9,6 +9,7 @@ Repositório de configurações reutilizáveis para Hermes, Codex e ferramentas 
 ```text
 ai-dotfiles/
 ├── codex/                 # Instruções, agentes e configuração de referência
+├── antigravity/           # Agentes Markdown para Antigravity e formatos compatíveis
 ├── hermes/                # Perfis SOUL.md
 ├── herdr/                 # Arquivo de configuração de referência
 ├── scripts/               # Exportar, restaurar, sincronizar e conferir
@@ -19,7 +20,7 @@ ai-dotfiles/
 └── README.md
 ```
 
-Por padrão, o clone fica em `~/ai-dotfiles` e o vault Obsidian em `~/knowledge`.
+Por padrão, os scripts detectam a raiz do repositório a partir do próprio caminho do script, então o clone pode ficar em qualquer diretório. O vault Obsidian fica em `~/knowledge` por padrão. `AI_DOTFILES_DIR` continua disponível para sobrescrever a detecção quando necessário.
 
 ## Requisitos
 
@@ -85,14 +86,14 @@ git -C ~/ai-dotfiles pull --ff-only
 ~/ai-dotfiles/scripts/status.sh
 ```
 
-`restore.sh` instala arquivos em `~/.hermes/profiles/`, `~/.codex/AGENTS.md`, `~/.codex/agents/` e `~/.agents/skills/`. Pede confirmação antes de criar ou substituir cada arquivo e salva backup antes de sobrescrever. Não apaga arquivos locais excedentes. Não restaura `config.toml`, credenciais nem históricos.
+`restore.sh` instala arquivos em `~/.hermes/profiles/`, `~/.codex/AGENTS.md`, `~/.codex/agents/`, `~/.gemini/config/agents/`, `~/.agents/skills/` e `~/.gemini/config/skills/`. Pede confirmação antes de criar ou substituir cada arquivo e salva backup antes de sobrescrever. Não apaga arquivos locais excedentes. Não restaura `config.toml`, credenciais nem históricos.
 
 ## Para que serve cada script
 
 | Script | Função | Efeito |
 |---|---|---|
 | `export.sh` | Exportar perfis, agentes e skills do computador para o repositório. | Cria/atualiza cópias versionadas; confirma sobrescrita e salva backup. |
-| `restore.sh` | Aplicar cópias do repositório nos diretórios locais de Hermes e Codex. | Confirma instalação/substituição e salva backup. |
+| `restore.sh` | Aplicar cópias do repositório nos diretórios locais de Hermes, Codex e Antigravity. | Confirma instalação/substituição e salva backup. |
 | `sync.sh` | Preparar alvos limitados no índice Git para revisão. | Executa `git add` seletivo após confirmação; sem commit ou operação remota. |
 | `status.sh` | Mostrar estado Git e comparar arquivos locais compartilháveis. | Somente leitura. |
 
@@ -133,9 +134,17 @@ Arquivos TOML de subagentes especializados, restaurados para `~/.codex/agents/`:
 
 A disponibilidade depende da versão e configuração local do Codex. O script não altera `~/.codex/config.toml`.
 
+## Agentes Antigravity (`antigravity/agents/`)
+
+Cada arquivo Markdown usa frontmatter YAML com `name`, `description`, `mainAgent` e `subagent`; o corpo contém as instruções do agente. Os oito agentes Codex existentes foram adaptados para esse formato, mantendo os TOML originais como fonte independente. Não são definidos `tools`, permissões nem modelo no frontmatter, para evitar assumir capacidades ou configurações específicas da instalação.
+
+`restore.sh` instala esses agentes em `~/.gemini/config/agents/`, onde ficam disponíveis globalmente no Antigravity. `export.sh` e `status.sh` também sincronizam/comparam esse diretório local. Os arquivos são cópias em Markdown compatíveis com Antigravity, não um formato universal reconhecido automaticamente por toda IA; outras ferramentas podem exigir adaptação específica.
+
+Os agentes de projeto `architect`, `business`, `debugger`, `developer`, `qa`, `researcher`, `reviewer` e `security` foram incluídos. Os perfis Hermes não são convertidos automaticamente, pois citam ferramentas e dependências específicas do Hermes, Herdr e Obsidian.
+
 ## Skills (`skills/`)
 
-Os diretórios incluem `SKILL.md` e podem conter auxiliares. São instalados em `~/.agents/skills/`:
+Os diretórios incluem `SKILL.md` e podem conter auxiliares. São instalados em `~/.agents/skills/` para ferramentas compatíveis com Agent Skills e em `~/.gemini/config/skills/` para uso global no Antigravity (app e CLI):
 
 - `bug-investigation`: reproduzir e investigar bugs antes de corrigir.
 - `feature-development`: planejar, implementar e validar funcionalidades.
@@ -146,8 +155,8 @@ Os diretórios incluem `SKILL.md` e podem conter auxiliares. São instalados em 
 - `project-onboarding`: preparar o contexto de um projeto para agentes.
 - `tech-lead-orchestration`: orquestrar features com descoberta dinâmica de agentes, RTK, `personal-commit` e Obsidian.
 
-A `personal-commit` também é instalada pelo `restore.sh` no diretório de
-skills do Hermes padrão e no dos cinco perfis abaixo de `hermes/`. Cada
+A `personal-commit` também é instalada pelo `restore.sh` no diretório global
+de skills do Antigravity, no diretório de skills do Hermes padrão e no dos cinco perfis abaixo de `hermes/`. No Antigravity, pode ser chamada como `/personal-commit`. Cada
 `SOUL.md` versionado orienta o agente a carregar a skill em tarefas de commit
 e a passar a instrução em delegações. Depois da restauração, abra uma nova
 sessão da ferramenta. A fonte para os dois ambientes é
