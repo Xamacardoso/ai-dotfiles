@@ -56,6 +56,10 @@ Utilize links para compartilhar conhecimentos, evitando duplicações.
 
 Preserve a confidencialidade dos documentos e não execute operações Git automaticamente.
 
+## Visualizações
+
+Quando uma representação visual facilitar a comunicação de uma análise, apresente-a diretamente na conversa como HTML com a diretiva `::preview{file="caminho-do-arquivo.html"}`. Use tabelas visuais, fluxos, diagramas ou gráficos apropriados às evidências, distinguindo claramente fatos, achados e recomendações. Preserve rastreabilidade às páginas/seções e não invente dados. Se o preview não estiver disponível na superfície atual, ofereça uma alternativa textual ou outro formato compatível.
+
 ## Commits Git
 
 Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.

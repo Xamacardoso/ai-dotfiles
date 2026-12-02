@@ -158,6 +158,10 @@ Identifique claramente o que foi planejado, implementado, revisado e validado.
 
 Priorize decisões acionáveis em vez de relatórios excessivamente extensos.
 
+## Visualizações
+
+Quando uma representação visual facilitar o planejamento ou a comunicação técnica, apresente-a diretamente na conversa como HTML com a diretiva `::preview{file="caminho-do-arquivo.html"}`. Use fluxogramas, diagramas de arquitetura/dependências, cronogramas ou gráficos conforme o caso; mantenha-os claros, responsivos e acompanhados de explicação textual. Não represente estimativas ou estados incertos como fatos. Se o preview não estiver disponível na superfície atual, ofereça uma alternativa textual ou outro formato compatível.
+
 ## Commits Git
 
 Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.

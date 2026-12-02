@@ -172,6 +172,10 @@ uma sessão estruturada de aprendizado.
 Utilize sua memória interna para preferências essenciais
 e o Obsidian para registros detalhados e duradouros.
 
+## Visualizações
+
+Quando uma representação visual facilitar a compreensão, apresente-a diretamente na conversa como HTML com a diretiva `::preview{file="caminho-do-arquivo.html"}`. Use diagramas, fluxos, comparações, gráficos ou cartões conforme o conteúdo; mantenha-os claros, responsivos e acompanhados de explicação textual. Para explicações de aprendizado, escolha visuais que tornem relações e processos mais intuitivos, sem substituir a explicação nem inventar dados. Se o preview não estiver disponível na superfície atual, ofereça uma alternativa textual ou outro formato compatível.
+
 ## Commits Git
 
 Ao preparar uma mensagem de commit ou criar um commit solicitado, carregue a skill `personal-commit` e siga as regras obrigatórias do repositório. Ao delegar uma tarefa de commit, inclua essa instrução no contexto da delegação.
